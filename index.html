@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salem Computers - Cyber Café & Computer Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="Salem Logo.png" alt="Salem Computers Logo" class="logo">
+                <span>Salem Computers</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="shop.html" class="nav-link">Store</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Your Trusted <span class="highlight">Cyber Café</span> & Computer Shop
+                </h1>
+                <p class="hero-subtitle">
+                    Professional printing, high-speed internet, government services, IT repair, gaming, and premium computer sales all under one roof.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">
+                        <i class="fas fa-list"></i> Our Services
+                    </a>
+                    <a href="shop.html" class="btn btn-secondary">
+                        <i class="fas fa-shopping-cart"></i> Shop Online
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-print"></i>
+                    <span>Printing</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-wifi"></i>
+                    <span>Internet</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-tools"></i>
+                    <span>Repairs</span>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Gaming</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive technology solutions for all your needs</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <h3>Printing & Documents</h3>
+                    <ul>
+                        <li>Color & B&W Printing</li>
+                        <li>Scanning & Photocopying</li>
+                        <li>Lamination & Binding</li>
+                        <li>Passport Photos</li>
+                        <li>Document Typing</li>
+                    </ul>
+                    <button class="btn btn-primary service-book-btn" data-service="Printing & Documents">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Internet Services</h3>
+                    <ul>
+                        <li>High-Speed Internet</li>
+                        <li>Computer Rental</li>
+                        <li>Online Research</li>
+                        <li>Email Services</li>
+                    </ul>
+                    <button class="btn btn-primary service-book-btn" data-service="Internet Services">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>IT Support & Repairs</h3>
+                    <ul>
+                        <li>Hardware Repairs</li>
+                        <li>Software Installation</li>
+                        <li>Virus Removal</li>
+                        <li>Data Recovery</li>
+                    </ul>
+                    <button class="btn btn-primary service-book-btn" data-service="IT Support & Repairs">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Government Services</h3>
+                    <ul>
+                        <li>KRA Services</li>
+                        <li>NTSA Applications</li>
+                        <li>Passport Services</li>
+                        <li>Business Registration</li>
+                    </ul>
+                    <button class="btn btn-primary service-book-btn" data-service="Government Services">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming Zone</h3>
+                    <ul>
+                        <li>PC Gaming</li>
+                        <li>Console Gaming</li>
+                        <li>VR Gaming</li>
+                        <li>Tournaments</li>
+                    </ul>
+                    <button class="btn btn-primary service-book-btn" data-service="Gaming Zone">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Online Store</h3>
+                    <ul>
+                        <li>Laptops & Desktops</li>
+                        <li>Computer Accessories</li>
+                        <li>Software & Games</li>
+                        <li>Home Delivery</li>
+                    </ul>
+                    <a href="shop.html" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Shop Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Computer Classes Section -->
+    <section id="classes" class="classes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Computer Classes</h2>
+                <p>Level up your skills with hands-on training backed by our expert team.</p>
+            </div>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <h3>Basic Computing</h3>
+                    <p>Learn the essentials: Windows, email, document editing, and safe browsing.</p>
+                </div>
+                <div class="class-card">
+                    <h3>Microsoft Office</h3>
+                    <p>Master Word, Excel, PowerPoint, and Outlook for school or work.</p>
+                </div>
+                <div class="class-card">
+                    <h3>Programming & Coding</h3>
+                    <p>Get started with Python, JavaScript, and web development fundamentals.</p>
+                </div>
+                <div class="class-card">
+                    <h3>Graphic Design</h3>
+                    <p>Learn Photoshop, Illustrator, and design best practices for digital media.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Why Choose Salem Computers?</h2>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>24/7 Service</h4>
+                                <p>Round-the-clock support for all your tech needs</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <h4>Expert Staff</h4>
+                                <p>Certified technicians with years of experience</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Quality Guarantee</h4>
+                                <p>All services backed by our satisfaction guarantee</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tags"></i>
+                            <div>
+                                <h4>Competitive Prices</h4>
+                                <p>Affordable rates without compromising quality</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&h=400&fit=crop" alt="Modern computer setup">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Ready to get started? Contact us today!</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>226 Suna, Migori, Kenya</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+254 750118647</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>dalasalem1@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon-Sat: 8AM-9PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <select name="service" required>
+                                <option value="">Select Service</option>
+                                <option value="Printing">Printing</option>
+                                <option value="Internet">Internet</option>
+                                <option value="Repairs">Repairs</option>
+                                <option value="Government Services">Government Services</option>
+                                <option value="Gaming">Gaming</option>
+                                <option value="Online Shopping">Online Shopping</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Salem Computers</span>
+                    </div>
+                    <p>Your one-stop solution for all technology needs in Migori, Kenya.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:dalasalem1@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="shop.html">Online Store</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li>Printing Services</li>
+                        <li>Internet Access</li>
+                        <li>IT Repairs</li>
+                        <li>Government Services</li>
+                        <li>Gaming Zone</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 226 Suna, Migori</li>
+                        <li><i class="fas fa-phone"></i> +254 750118647</li>
+                        <li><i class="fas fa-envelope"></i> dalasalem1@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8AM-9PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Salem Computers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254750118647?text=Hello%20Salem%20Computers,%20I'm%20interested%20in%20your%20services." class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Service Booking Modal -->
+    <div id="booking-modal" class="booking-modal">
+        <div class="booking-modal-content">
+            <div class="booking-modal-header">
+                <h2><i class="fas fa-calendar-check"></i> Book Service</h2>
+                <button class="booking-modal-close" onclick="closeBookingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="booking-form" class="booking-form">
+                <div class="booking-service-info">
+                    <h3 id="selected-service">Selected Service</h3>
+                    <p id="service-description">Service description will appear here</p>
+                </div>
+
+                <div class="booking-form-grid">
+                    <div class="form-section">
+                        <h4><i class="fas fa-user"></i> Personal Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-first-name">First Name *</label>
+                                <input type="text" id="booking-first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-last-name">Last Name *</label>
+                                <input type="text" id="booking-last-name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-email">Email Address *</label>
+                            <input type="email" id="booking-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-phone">Phone Number *</label>
+                            <input type="tel" id="booking-phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4><i class="fas fa-calendar"></i> Booking Details</h4>
+                        <div class="form-group">
+                            <label for="booking-date">Preferred Date *</label>
+                            <input type="date" id="booking-date" required min="">
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-time">Preferred Time *</label>
+                            <select id="booking-time" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-service-type">Service Type</label>
+                            <input type="text" id="booking-service-type" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4><i class="fas fa-comment"></i> Additional Information</h4>
+                    <div class="form-group">
+                        <label for="booking-description">Describe your needs (optional)</label>
+                        <textarea id="booking-description" rows="4" placeholder="Please provide any additional details about your service requirements..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-urgency">Urgency Level</label>
+                        <select id="booking-urgency">
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent (Same day)</option>
+                            <option value="asap">ASAP (Within 24 hours)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="booking-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeBookingModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Confirm Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="booking-confirmation-modal" class="booking-confirmation-modal">
+        <div class="booking-confirmation-content">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Booking Confirmed!</h2>
+            <div id="booking-details" class="booking-details">
+                <!-- Booking details will be populated here -->
+            </div>
+            <div class="confirmation-actions">
+                <button class="btn btn-primary" onclick="closeConfirmationModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salem Computers - Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img src="Salem Logo.png" alt="Salem Computers Logo" class="logo">
+                </div>
+                <h1>Salem Computers</h1>
+                <p>Admin Panel Access</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="admin-password">Admin Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login to Admin Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="Salem Logo.png" alt="Salem Computers Logo" class="logo">
+                </div>
+                <h2>Salem Admin</h2>
+            </div>
+
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </div>
+                <div class="menu-item" data-section="bookings">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Service Bookings</span>
+                </div>
+                <div class="menu-item" data-section="products">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </div>
+                <div class="menu-item" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </div>
+                <div class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="section active">
+                <div class="section-header">
+                    <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                    <p>Welcome to your admin panel. Here's an overview of your business.</p>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="showSection('products')">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Product</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="showSection('orders')">
+                        <i class="fas fa-list"></i>
+                        <span>View Orders</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="showSection('bookings')">
+                        <i class="fas fa-calendar"></i>
+                        <span>Manage Bookings</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="exportData()">
+                        <i class="fas fa-download"></i>
+                        <span>Export Data</span>
+                    </button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-orders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-sales">KSh 0</h3>
+                            <p>Total Sales</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-products">0</h3>
+                            <p>Products</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-bookings">0</h3>
+                            <p>Service Bookings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div class="activity-list" id="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>Admin panel initialized</p>
+                                <small>Just now</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders-section" class="section">
+                <div class="section-header">
+                    <h1><i class="fas fa-shopping-cart"></i> Orders Management</h1>
+                    <p>View and manage all customer orders.</p>
+                </div>
+
+                <!-- Orders Filters -->
+                <div class="orders-filters">
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="order-status-filter">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Search</label>
+                        <input type="text" id="order-search" placeholder="Search orders...">
+                    </div>
+                    <button class="filter-btn" onclick="filterOrders()">
+                        <i class="fas fa-filter"></i>
+                        Filter
+                    </button>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="orders-table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <tr>
+                                <td colspan="7" class="no-data">No orders found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div id="bookings-section" class="section">
+                <div class="section-header">
+                    <h1><i class="fas fa-calendar-check"></i> Service Bookings</h1>
+                    <p>Manage customer service booking requests.</p>
+                </div>
+
+                <!-- Bookings Filters -->
+                <div class="orders-filters">
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="booking-status-filter">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Service Type</label>
+                        <select id="service-filter">
+                            <option value="all">All Services</option>
+                            <option value="repair">Computer Repair</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="upgrade">Hardware Upgrade</option>
+                            <option value="software">Software Installation</option>
+                            <option value="consultation">IT Consultation</option>
+                        </select>
+                    </div>
+                    <button class="filter-btn" onclick="filterBookings()">
+                        <i class="fas fa-filter"></i>
+                        Filter
+                    </button>
+                </div>
+
+                <!-- Bookings Table -->
+                <div class="orders-table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-table-body">
+                            <tr>
+                                <td colspan="7" class="no-data">No bookings found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products-section" class="section">
+                <div class="section-header">
+                    <h1><i class="fas fa-box"></i> Products Management</h1>
+                    <p>Add, edit, and delete products right from the list below.</p>
+                </div>
+
+                <div class="section-actions">
+                    <button class="action-btn" onclick="showAddProductModal()">
+                        <i class="fas fa-plus"></i>
+                        Add New Product
+                    </button>
+
+                    <div class="view-toggle">
+                        <button id="product-view-grid" class="action-btn secondary" onclick="adminPanel.setProductView('grid')">
+                            <i class="fas fa-th"></i>
+                            Grid View
+                        </button>
+                        <button id="product-view-table" class="action-btn secondary" onclick="adminPanel.setProductView('table')">
+                            <i class="fas fa-table"></i>
+                            Table View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="products-grid">
+                    <div class="no-data">No products found. Click "Add New Product" to get started.</div>
+                </div>
+
+                <!-- Products Table -->
+                <div class="orders-table-container" id="products-table-container" style="display: none;">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Badge</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <tr>
+                                <td colspan="5" class="no-data">No products found. Click "Add New Product" to get started.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics-section" class="section">
+                <div class="section-header">
+                    <h1><i class="fas fa-chart-bar"></i> Analytics</h1>
+                    <p>View detailed analytics and insights.</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-trending-up"></i>
+                            <h4>Sales Trend</h4>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="metric-value" id="sales-trend">+12%</div>
+                            <div class="metric-change positive">vs last month</div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-users"></i>
+                            <h4>Customer Growth</h4>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="metric-value" id="customer-growth">+8%</div>
+                            <div class="metric-change positive">new customers</div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-star"></i>
+                            <h4>Average Rating</h4>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="metric-value" id="avg-rating">4.8</div>
+                            <div class="metric-change positive">out of 5 stars</div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <i class="fas fa-clock"></i>
+                            <h4>Avg Response Time</h4>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="metric-value" id="response-time">2.3h</div>
+                            <div class="metric-change neutral">to inquiries</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings-section" class="section">
+                <div class="section-header">
+                    <h1><i class="fas fa-cog"></i> Settings</h1>
+                    <p>Configure your admin panel preferences.</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-lock"></i> Security</h3>
+                        <div class="form-group">
+                            <label>Admin Password</label>
+                            <input type="password" id="new-password" placeholder="New password">
+                            <button class="action-btn" onclick="changePassword()">Update Password</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-bell"></i> Notifications</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="email-notifications" checked>
+                                Email notifications for new orders
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="booking-notifications" checked>
+                                Notifications for service bookings
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-database"></i> Data Management</h3>
+                        <button class="action-btn danger" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i>
+                            Clear All Data
+                        </button>
+                        <p class="warning-text">This action cannot be undone!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="modal-close" onclick="closeModal('order-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="order-modal-body">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Booking Details</h2>
+                <button class="modal-close" onclick="closeModal('booking-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="booking-modal-body">
+                <!-- Booking details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="product-modal-title">Add New Product</h2>
+                <button class="modal-close" onclick="closeModal('product-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input type="text" id="product-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Price (KSh) *</label>
+                            <input type="number" id="product-price" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-category">Category *</label>
+                            <select id="product-category" required>
+                                <option value="">Select Category</option>
+                                <option value="laptops">Laptops</option>
+                                <option value="desktops">Desktops</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="components">Components</option>
+                                <option value="software">Software</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-badge">Badge</label>
+                            <select id="product-badge">
+                                <option value="">No Badge</option>
+                                <option value="new">New</option>
+                                <option value="featured">Featured</option>
+                                <option value="sale">Sale</option>
+                                <option value="bestseller">Bestseller</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Image URL</label>
+                        <input type="url" id="product-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-specs">Specifications</label>
+                        <textarea id="product-specs" rows="4" placeholder="Enter product specifications..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="action-btn secondary" onclick="closeModal('product-modal')">Cancel</button>
+                        <button type="submit" class="action-btn">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
